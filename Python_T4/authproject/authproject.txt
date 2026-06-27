@@ -1,0 +1,62 @@
+D:\Python_T4>python -m django --version
+D:\Python_T4>python -m django startproject authproject
+D:\Python_T4>cd authproject
+D:\Python_T4\authproject>python manage.py runserverp
+D:\Python_T4\authproject>python manage.py
+D:\Python_T4\authproject>python manage.py startapp accounts
+
+##this is the authproject settting.py file 
+write application name in settings install_app
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'accounts'=>####################
+]
+
+## this is the authproject urls.py file 
+
+from django.contrib import admin
+from django.urls import path,include
+from accounts import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path("accounts/",include("accounts.urls")),
+    path("",views.home,name='home')
+]
+
+
+### this is the file of urls.py of app accounts 
+from django.urls import path
+from . import views
+urlpatterns = [
+    path("singup/",views.signup,name='signup'),
+    path("login/",views.signup,name='login'),
+    path("logout/",views.signup,name='logout'),
+    path("dashboard/",views.signup,name='dashboard'),
+]
+
+
+
+== Create a function in views which is required
+required import lines 
+
+from django.shortcuts import render,redirect
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import login,logout,authenticate
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+
+
+
+## create a templates/appname/home.html(file name which we want to create)
+
+
+## after creating views we have to set urls in  project setting.py
+
+LOGIN_REDIRECT_URL='dashboard'
+LOGOUT_REDIRECT_URL='login'

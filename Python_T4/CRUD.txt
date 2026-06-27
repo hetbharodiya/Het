@@ -1,0 +1,39 @@
+create project crudproject
+D:\Python_T4>python -m django startproject crudproject
+D:\Python_T4>cd crudproject\
+D:\Python_T4\crudproject>python manage.py runserver
+
+
+create app students
+D:\Python_T4\crudproject>python manage.py startapp  students
+
+register app in project setting.py
+
+project urls
+from django.contrib import admin
+from django.urls import path,include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path("",include("students.urls"))
+]
+
+
+urls.py file of app
+
+from django.urls import path
+from . import views
+urlpatterns = [
+    path("",views.student_list,name='student_list'),
+    path("create/",views.student_create,name='student_create'),
+    path("update/<int:pk>/",views.student_update,name='student_update'),
+    path("delete/<int:pk>/",views.student_delete,name='student_delete')
+]
+
+
+create model for database in app folder 
+
+
+create forms.py in app for taking data of name , email, course
+
+crate views.py file in app
